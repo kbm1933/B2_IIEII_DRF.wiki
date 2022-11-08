@@ -21,4 +21,4 @@
     - 장르 기반의 음악 추천 시스템
 
 ## Wireframe
-    https://www.notion.so/IIEII-73143dd9bd204b8298aa8a20959279ee#fcb6972857c24292b911b1badfdee7f9
+[notion](https://www.notion.so/IIEII-73143dd9bd204b8298aa8a20959279ee#fcb6972857c24292b911b1badfdee7f9)으로 이동
