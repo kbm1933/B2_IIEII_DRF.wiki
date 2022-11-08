@@ -96,6 +96,7 @@ if (password_valid(password, password2)) {
 
 ***
 ## 6. base.html
+**1. 문제**
  - DRF Front 개발은 아래 코드와 같이 Django Templates Languege 에서 썼던 Templates 상속이 불가능했다.
 ```python
 {% block title %}{% endblock title %}
@@ -104,4 +105,5 @@ if (password_valid(password, password2)) {
     {% endblock %} 
 ```
 
+**2. 해결**
  - 그래서 작업해둔 base.html 모든 html에 붙여주었고,Templates 상속과 다르게 무조건 정해진 base가 아니여도 됐기 때문에 각각의 페이지에 맞게 정의해 줄 수 있었다.
