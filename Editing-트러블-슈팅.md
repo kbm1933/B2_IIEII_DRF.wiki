@@ -6,6 +6,7 @@
 3. 플레이리스트 상세페이지 이동 시 id값 특정
 4. 프론트 페이지 이동 문제
 5. 한 페이지에서 serializer 2개 이상의 데이터 받아오기
+6. Base html
 -----------------
 ## 1. 플레이 리스트 생성 문제
 **1. 문제**
@@ -91,4 +92,16 @@ if (password_valid(password, password2)) {
 **2. 해결**
  - views.py 에서 serializer 한 data 데이터를 dictionary 형태로 2개 이상 넣어주고 response에 전달
 ![image](https://user-images.githubusercontent.com/6766202/200451236-51a00c3b-2311-499a-adad-9554856da10f.png)
- 
+
+
+***
+## 6. base.html
+ - DRF Front 개발은 아래 코드와 같이 Django Templates Languege 에서 썼던 Templates 상속이 불가능했다.
+```python
+{% block title %}{% endblock title %}
+    {% block content %}
+
+    {% endblock %} 
+```
+
+ - 그래서 작업해둔 base.html 모든 html에 붙여주었고,Templates 상속과 다르게 무조건 정해진 base가 아니여도 됐기 때문에 각각의 페이지에 맞게 정의해 줄 수 있었다.
