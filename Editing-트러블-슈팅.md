@@ -3,7 +3,7 @@
 목차
 1. 프론트 페이지 이동 문제
 2. 플레이 리스트 생성 문제 
-3. 추천 플레이 리스트 GET 요청 시 무한루프
+3. many to many 필드 serializer 
 4. 플레이리스트 상세페이지 이동 시 id값 특정
 -----------------
 ## 1. 프론트 페이지 이동 문제
@@ -50,14 +50,19 @@ user_musicplaylist_create_serializer.save(playlist_user=request.user, is_main=Tr
 ```
 
 ***
-## 3. 추천 플레이 리스트 GET 요청 시 무한루프
+## 3. many to many 필드 serializer 
 
 **1. 문제**
- - GET방식 안에 함수를 넣으면 요청을 받을 때마다 함수가 동작하면서 페이지 새로 고침 발생
-![image](https://user-images.githubusercontent.com/109218139/200447136-a4fd3dae-281a-4280-93d8-2ad0fce27ff4.png)
+ - 데이터를 보낼 때 ID값으로 보내짐
+
+![image](https://user-images.githubusercontent.com/109218139/200448706-7bf381f9-f03f-408e-839c-4ded692a6e82.png)
 
 **2. 해결**
- - POST방식으로 함수 이동
+ - 해당 필드에 대한 serializer를 한번 더 진행
+
+![image](https://user-images.githubusercontent.com/109218139/200448781-e9183cd9-5685-4e9d-86fa-136c56ba7f15.png)
+![image](https://user-images.githubusercontent.com/109218139/200448820-299d5b3d-dd1e-42c7-9fff-d3e282190ce3.png)
+
 
 ***
 ## 4. 플레이리스트 상세페이지 이동 시 id값 특정
