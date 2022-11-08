@@ -46,3 +46,12 @@ if (password_valid(password, password2)) {
 ```python
 user_musicplaylist_create_serializer.save(playlist_user=request.user, is_main=True)
 ```
+
+## 3. 추천 플레이 리스트 GET 요청 시 무한루프
+
+**1. 문제**
+ - GET방식 안에 함수를 넣으면 요청을 받을 때마다 함수가 동작하면서 페이지 새로 고침 발생
+![image](https://user-images.githubusercontent.com/109218139/200447136-a4fd3dae-281a-4280-93d8-2ad0fce27ff4.png)
+
+**2. 해결**
+ - POST방식으로 함수 이동
