@@ -3,7 +3,6 @@
 목차
 1. 프론트 페이지 이동 문제
 2. 플레이 리스트 생성 문제 
-3. Many to Many field 데이터 serializer 문제
 -----------------
 ## 1. 프론트 페이지 이동 문제
 
@@ -48,13 +47,29 @@ if (password_valid(password, password2)) {
 user_musicplaylist_create_serializer.save(playlist_user=request.user, is_main=True)
 ```
 
-## 3. Many to Many field 데이터 serializer 문제
-**1. 문제**
- - 데이터를 보낼 때 ID값으로 보내짐
+***
+## 3. 추천 플레이 리스트 GET 요청 시 무한루프
 
-![image](https://user-images.githubusercontent.com/109218139/200447744-dcc7ef43-8808-4399-ad99-d7f6b3c04c43.png)
+**1. 문제**
+ - GET방식 안에 함수를 넣으면 요청을 받을 때마다 함수가 동작하면서 페이지 새로 고침 발생
+![image](https://user-images.githubusercontent.com/109218139/200447136-a4fd3dae-281a-4280-93d8-2ad0fce27ff4.png)
 
 **2. 해결**
- - 해당 필드에 대한 serializer를 한번 더 실행해줌
-![image](https://user-images.githubusercontent.com/109218139/200448017-61e6bbc5-1011-4631-a3d5-5ef1e1cf093a.png)
-![image](https://user-images.githubusercontent.com/109218139/200448133-6f2f3392-98be-4725-a1d7-ed67e445f237.png)
+ - POST방식으로 함수 이동
+
+***
+## 4. 플레이리스트 상세페이지 이동 시 id값 특정
+
+**1. 문제**
+ - 플레이리스트 개별 조회시 playlist_id를 특정하여 이동하기 어려운 문제
+ - playlist_id를 fetch의 url에 연결할 수 있어야함
+
+**2. 해결**
+ - URL 내부에서 물음표(?) 뒤에 붙이는 쿼리스트링을 활용한다
+ - 띄울 HTML 주소 뒤에 플레이리스트 ID값을 파라미터로 전달
+
+![image (1)](https://user-images.githubusercontent.com/110454344/200447597-024b2a50-05f9-4dc0-889a-2fcfea37c7e3.png)
+
+ - URL에 있는 playlist_id 값을 꺼내와 fetch함수에 전달
+
+![image (2)](https://user-images.githubusercontent.com/110454344/200447654-18859555-bea0-46b1-a9d7-bfce43814a86.png)
