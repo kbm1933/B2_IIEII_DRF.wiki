@@ -5,6 +5,7 @@
 2. many to many 필드 serializer 
 3. 플레이리스트 상세페이지 이동 시 id값 특정
 4. 프론트 페이지 이동 문제
+5. 한 페이지에서 serializer 2개 이상의 데이터 받아오기
 -----------------
 ## 1. 플레이 리스트 생성 문제
 **1. 문제**
@@ -80,3 +81,14 @@ if (password_valid(password, password2)) {
         window.location.reload()
     }
 ```
+
+***
+## 5. 한 페이지에서 serializer 2개 이상의 데이터 받아오기
+
+**1. 문제**
+ - 한 페이지 내에서 2개 이상의 serializer로 검증한 데이터를 받아오는 못했음
+
+**2. 해결**
+ - views.py 에서 serializer 한 data 데이터를 dictionary 형태로 2개 이상 넣어주고 response에 전달
+![image](https://user-images.githubusercontent.com/6766202/200451236-51a00c3b-2311-499a-adad-9554856da10f.png)
+ 
