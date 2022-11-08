@@ -106,4 +106,4 @@ if (password_valid(password, password2)) {
 ```
 
 **2. 해결**
- - 그래서 작업해둔 base.html 모든 html에 붙여주었고,Templates 상속과 다르게 무조건 정해진 base가 아니여도 됐기 때문에 각각의 페이지에 맞게 정의해 줄 수 있었다.
+ - 그래서 작업해둔 base.html 모든 html에 붙여주었고, Templates 상속과 다르게 상속되는 html 페이지에 있는 기능만 사용할 수 있는것이 아니였기 때문에 각각의 페이지에 맞게 커스텀마이징해줘서 더욱 간편하게 페이지를 이용할 수 있다.
